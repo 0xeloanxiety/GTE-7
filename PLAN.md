@@ -28,15 +28,15 @@ Execute **one milestone at a time**. At the end of each milestone, verify every 
 **Read first:** [SPEC.md §5, §6](file:///home/divyanshtech/Web2/Chess/GTE-7/SPEC.md), [GLOSSARY.md](file:///home/divyanshtech/Web2/Chess/GTE-7/GLOSSARY.md).
 
 ### Deliverables
-- [ ] Implement `backend/internal/scoring`: guess validation (`400..2600`, step `25`), Gaussian decay (`K=400`, `P=2.0`, round-per-round before summing), 1v1 $\Delta = 75$ outcome resolution, and Party competition ranking (`1, 1, 3`).
-- [ ] Implement `backend/internal/glicko2`: exact 6-step Illinois solver ($\epsilon = 10^{-6}$, $\tau = 0.5$, `RD_min = 65`), rating clamp `[400, 4000]`, provisional flag (`RD >= 110`), and **Title** mapper (`GrM`, `M`, `SM`, `IM`, `GM`, `null` below `1800` or `matches_played == 0`).
-- [ ] Implement `backend/internal/pgn`: strict Chess.com Rapid game filter (`rapid`, `chess`, `rated`, `[400,2600]`, `|white-black| <= 150`, `>= 15` full moves, no `FEN`/`SetUp`), `corentings/chess/v2` move parser, `[%clk ...]` extractor into `{ san, whiteClockSec, blackClockSec }`, `initialClockSec` parser, and username-free `(result, terminationReason)` mapper.
+- [x] Implement `backend/internal/scoring`: guess validation (`400..2600`, step `25`), Gaussian decay (`K=400`, `P=2.0`, round-per-round before summing), 1v1 $\Delta = 75$ outcome resolution, and Party competition ranking (`1, 1, 3`).
+- [x] Implement `backend/internal/glicko2`: exact 6-step Illinois solver ($\epsilon = 10^{-6}$, $\tau = 0.5$, `RD_min = 65`), rating clamp `[400, 4000]`, provisional flag (`RD >= 110`), and **Title** mapper (`GrM`, `M`, `SM`, `IM`, `GM`, `null` below `1800` or `matches_played == 0`).
+- [x] Implement `backend/internal/pgn`: strict Chess.com Rapid game filter (`rapid`, `chess`, `rated`, `[400,2600]`, `|white-black| <= 150`, `>= 15` full moves, no `FEN`/`SetUp`), `corentings/chess/v2` move parser, `[%clk ...]` extractor into `{ san, whiteClockSec, blackClockSec }`, `initialClockSec` parser, and username-free `(result, terminationReason)` mapper.
 
 ### Verification Gates
-- [ ] `scoring` unit tests verify exact table outputs (`d=0 -> 1000`, `50 -> 984`, `100 -> 939`, `400 -> 368`), round-before-sum exactness, $\Delta = 75$ boundary (`75` = Draw, `76` = Win), and Party tie rankings (`1, 1, 3`).
-- [ ] `glicko2` unit tests verify Mark Glickman's canonical numerical example vector, `[400, 4000]` bounds, `RD_min = 65`, and every **Title** boundary (`1799 -> null`, `1800 -> GrM`, `2000 -> M`, `2200 -> SM`, `2400 -> IM`, `2600 -> GM`).
-- [ ] `pgn` unit tests verify real Chess.com PGNs containing `[Termination "SomeUsername won by resignation"]` and `{[%clk 0:09:58.2]}` strip all usernames/headers, reject games missing `[%clk]`, reject `|white-black| > 150`, and reject `< 15` moves.
-- [ ] `cd backend && go test -race ./... && go vet ./...` passes.
+- [x] `scoring` unit tests verify exact table outputs (`d=0 -> 1000`, `50 -> 984`, `100 -> 939`, `400 -> 368`), round-before-sum exactness, $\Delta = 75$ boundary (`75` = Draw, `76` = Win), and Party tie rankings (`1, 1, 3`).
+- [x] `glicko2` unit tests verify Mark Glickman's canonical numerical example vector, `[400, 4000]` bounds, `RD_min = 65`, and every **Title** boundary (`1799 -> null`, `1800 -> GrM`, `2000 -> M`, `2200 -> SM`, `2400 -> IM`, `2600 -> GM`).
+- [x] `pgn` unit tests verify real Chess.com PGNs containing `[Termination "SomeUsername won by resignation"]` and `{[%clk 0:09:58.2]}` strip all usernames/headers, reject games missing `[%clk]`, reject `|white-black| > 150`, and reject `< 15` moves.
+- [x] `cd backend && go test -race ./... && go vet ./...` passes.
 
 ---
 
