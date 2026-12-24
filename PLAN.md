@@ -45,14 +45,14 @@ Execute **one milestone at a time**. At the end of each milestone, verify every 
 **Read first:** [SPEC.md §4, §5, §6](file:///home/divyanshtech/Web2/Chess/GTE-7/SPEC.md).
 
 ### Deliverables
-- [ ] Implement `backend/internal/store`: `pgx/v5` repositories for `AccountStore`, `MatchStore` (transactional Glicko-2 + match history insert), `GameStore` (bucket counts, `InsertIfNew`, random unseen 3-game selector), and `CrawlStore` (`crawl_players` queue & ETag persistence).
-- [ ] Implement `backend/internal/ingest`: Chess.com PubAPI HTTP client (`User-Agent`, `ETag` / `If-None-Match`, sequential rate-limiter, `429` backoff), country/club seed loader, opponent snowball crawler prioritizing under-quota Elo buckets (`400_800`..`2000_2600`), and `cmd/ingest/main.go` CLI (`--target-per-bucket`).
+- [x] Implement `backend/internal/store`: `pgx/v5` repositories for `AccountStore`, `MatchStore` (transactional Glicko-2 + match history insert), `GameStore` (bucket counts, `InsertIfNew`, random unseen 3-game selector), and `CrawlStore` (`crawl_players` queue & ETag persistence).
+- [x] Implement `backend/internal/ingest`: Chess.com PubAPI HTTP client (`User-Agent`, `ETag` / `If-None-Match`, sequential rate-limiter, `429` backoff), country/club seed loader, opponent snowball crawler prioritizing under-quota Elo buckets (`400_800`..`2000_2600`), and `cmd/ingest/main.go` CLI (`--target-per-bucket`).
 
 ### Verification Gates
-- [ ] Integration tests against real Docker PostgreSQL verify `MatchStore` atomic Glicko-2 transaction updates, `GameStore` duplicate URL ignoring, and `SelectRandomGames` excluding `usedGameIDs` with clean fallback.
-- [ ] Crawler unit/mock-HTTP tests (`httptest.Server`) verify `User-Agent` header, `304 Not Modified` `ETag` handling, opponent snowball insertion, and bucket quota balancing.
+- [x] Integration tests against real Docker PostgreSQL verify `MatchStore` atomic Glicko-2 transaction updates, `GameStore` duplicate URL ignoring, and `SelectRandomGames` excluding `usedGameIDs` with clean fallback.
+- [x] Crawler unit/mock-HTTP tests (`httptest.Server`) verify `User-Agent` header, `304 Not Modified` `ETag` handling, opponent snowball insertion, and bucket quota balancing.
 - [ ] Manual smoke check (optional if online): `go run ./cmd/ingest --target-per-bucket 5` populates all 5 buckets cleanly in Docker Postgres.
-- [ ] `cd backend && go test -race ./... && go vet ./...` passes.
+- [x] `cd backend && go test -race ./... && go vet ./...` passes.
 
 ---
 
