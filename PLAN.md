@@ -51,7 +51,7 @@ Execute **one milestone at a time**. At the end of each milestone, verify every 
 ### Verification Gates
 - [x] Integration tests against real Docker PostgreSQL verify `MatchStore` atomic Glicko-2 transaction updates, `GameStore` duplicate URL ignoring, and `SelectRandomGames` excluding `usedGameIDs` with clean fallback.
 - [x] Crawler unit/mock-HTTP tests (`httptest.Server`) verify `User-Agent` header, `304 Not Modified` `ETag` handling, opponent snowball insertion, and bucket quota balancing.
-- [ ] Manual smoke check (optional if online): `go run ./cmd/ingest --target-per-bucket 5` populates all 5 buckets cleanly in Docker Postgres.
+- [x] Manual smoke check (optional if online): `go run ./cmd/ingest --target-per-bucket 5` populates all 5 buckets cleanly in Docker Postgres.
 - [x] `cd backend && go test -race ./... && go vet ./...` passes.
 
 ---
@@ -61,13 +61,13 @@ Execute **one milestone at a time**. At the end of each milestone, verify every 
 **Read first:** [SPEC.md §2, §3, §8](file:///home/divyanshtech/Web2/Chess/GTE-7/SPEC.md), [docs/adr/0002-custom-go-jwt-over-cognito.md](file:///home/divyanshtech/Web2/Chess/GTE-7/docs/adr/0002-custom-go-jwt-over-cognito.md).
 
 ### Deliverables
-- [ ] Implement `backend/internal/auth`: `bcrypt` password hashing, **Account** JWT sign/verify (`golang-jwt/jwt/v5`), and ephemeral **Guest** token sign/verify.
-- [ ] Implement `backend/internal/httpapi`: stdlib `net/http` handlers, CORS middleware, uniform `{ error: { code, message } }` helper, and endpoints: `GET /api/health`, `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `GET /api/leaderboard`, `GET /api/accounts/{username}`, `GET /api/matches/{id}`, `POST /api/rooms`, `GET /api/rooms/{code}`.
-- [ ] Wire `backend/cmd/server/main.go` with graceful shutdown and configurable background ingestion ticker (`INGEST_INTERVAL_HOURS`).
+- [x] Implement `backend/internal/auth`: `bcrypt` password hashing, **Account** JWT sign/verify (`golang-jwt/jwt/v5`), and ephemeral **Guest** token sign/verify.
+- [x] Implement `backend/internal/httpapi`: stdlib `net/http` handlers, CORS middleware, uniform `{ error: { code, message } }` helper, and endpoints: `GET /api/health`, `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `GET /api/leaderboard`, `GET /api/accounts/{username}`, `GET /api/matches/{id}`, `POST /api/rooms`, `GET /api/rooms/{code}`.
+- [x] Wire `backend/cmd/server/main.go` with graceful shutdown and configurable background ingestion ticker (`INGEST_INTERVAL_HOURS`).
 
 ### Verification Gates
-- [ ] HTTP integration tests against real Docker PostgreSQL cover: register/login validation (case-insensitive username uniqueness, `409` conflict, JWT auth guard), leaderboard ranking + **Title** fields, profile/match detail responses (including `chessComUrl` only on completed matches), and `/api/health` pool counts.
-- [ ] `cd backend && go test -race ./... && go vet ./...` passes.
+- [x] HTTP integration tests against real Docker PostgreSQL cover: register/login validation (case-insensitive username uniqueness, `409` conflict, JWT auth guard), leaderboard ranking + **Title** fields, profile/match detail responses (including `chessComUrl` only on completed matches), and `/api/health` pool counts.
+- [x] `cd backend && go test -race ./... && go vet ./...` passes.
 
 ---
 
